@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 96%;     /* Soft Slate/Gray */
+    --foreground: 0 0% 9%;         /* Very Dark Gray/Black for text */
+
+    --card: 0 0% 100%;             /* Pure White Card */
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    --primary: 24 100% 50%;        /* Whop Orange */
+    --primary-foreground: 0 0% 100%; /* White text on orange */
+
+    --secondary: 0 0% 96%;         /* Very light gray */
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 24 100% 50%;         /* Orange */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 24 100% 50%;
+
+    --radius: 0.75rem; /* Whop style uses rounded cards */
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 9%;
+    --sidebar-primary: 24 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 94%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 24 100% 50%;
+
+    --color-gold: 24 100% 50%; /* Reusing orange instead of gold */
+    --color-brass: 24 80% 45%;
+    --color-silver: 0 0% 80%;
+
+    --gradient-hero: radial-gradient(circle at 50% 50%, hsl(24 100% 97%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+    --gradient-gold: linear-gradient(135deg, #FF6600 0%, #FF8533 50%, #E65C00 100%);
+    --gradient-brass: linear-gradient(135deg, #FF6600 0%, #E65C00 100%);
+    
+    --shadow-card: 0 10px 40px -10px rgba(0, 0, 0, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+    --shadow-elevated: 0 30px 60px -15px rgba(255, 102, 0, 0.15), inset 0 1px 2px 0 rgba(255, 255, 255, 1);
+    --shadow-3d: 0 15px 35px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.03);
+    --glow-gold: 0 0 30px hsla(24, 100%, 50%, 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  .shadow-3d {
+    box-shadow: var(--shadow-3d);
+  }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, #FF9933 0%, #FF6600 50%, #CC5200 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(255,102,0,0.2));
+  }
+  .luxury-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsla(24, 100%, 50%, 0.2), transparent);
+  }
+  .glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .border-gold {
+    border: 1px solid transparent;
+    border-image: var(--gradient-gold) 1;
+  }
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      to bottom right,
+      transparent,
+      rgba(0, 0, 0, 0.05),
+      transparent
+    );
+    transform: rotate(45deg);
+    transition: 1s;
+  }
+  .shimmer:hover::after {
+    left: 100%;
+    top: 100%;
+  }
+  .text-glow {
+    text-shadow: 0 0 12px hsla(24, 100%, 50%, 0.4), 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .luxury-card {
+    position: relative;
+    border: none !important;
+    border-radius: 2rem;
+    background: #FFFFFF;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.12), 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+    transition: none;
+  }
+  .premium-glow {
+    background: radial-gradient(circle at center, hsla(24, 100%, 50%, 0.08) 0%, transparent 70%);
+  }
+  .mesh-bg {
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(24, 100%, 50%, 0.05) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(24, 100%, 50%, 0.03) 0, transparent 50%);
+  }
+  .gold-pulse {
+    animation: goldPulse 3s ease-in-out infinite;
+  }
+  .float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+  .float-delay {
+    animation: floatSlow 8s ease-in-out infinite 2s;
+  }
+}
+
+/* Ultra-Luxury Animations */
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 15px hsla(35, 85%, 52%, 0.1), inset 0 0 15px hsla(35, 85%, 52%, 0.03); }
+  50% { box-shadow: 0 0 30px hsla(35, 85%, 52%, 0.2), inset 0 0 25px hsla(35, 85%, 52%, 0.06); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Film Grain Overlay - Removed for light theme */
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(0, 0%, 98%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsla(24, 100%, 50%, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(24, 100%, 50%, 0.5);
+}
+
+/* Selection */
+::selection {
+  background: hsla(24, 100%, 50%, 0.3);
+  color: hsl(0, 0%, 9%);
+}
